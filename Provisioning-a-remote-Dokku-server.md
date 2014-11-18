@@ -58,4 +58,6 @@ _https://www.digitalocean.com/community/tutorials/how-to-use-the-dokku-one-click
 -8.1 gulp build --env production
 -8.2 git commit 
 -8.3 gulp deploy-init
+-8.4 ssh into new server (ssh root@ip.ad.re.ss)
+-8.5 dokku mariadb:create {slug}
 -8.4 gulp db-push
