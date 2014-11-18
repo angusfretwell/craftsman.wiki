@@ -48,9 +48,13 @@ Instructions for provision remote Dokku servers will live here.
 -6.12 sudo nano /etc/sysctl.conf
 -6.13 add "vm.vfs_cache_pressure = 50" to bottom of file and save
 
+7. Setup buildsetep
+-7.1 cd home/buildstep
+-7.2 git pull
+-7.3 make build
+
 7. Deploy
 7.1 gulp build --env production
 7.2 git commit 
 7.3 gulp deploy-init
 7.4 gulp db-push
-
