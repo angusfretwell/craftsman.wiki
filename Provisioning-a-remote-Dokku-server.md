@@ -32,8 +32,21 @@ Instructions for provision remote Dokku servers will live here.
 -5.4 install domains plugin (https://github.com/wmluke/dokku-domains-plugin)
 -5.5 install mariadb (Ubuntu, 14.04 trusty, 5.5)(https://downloads.mariadb.org/mariadb/repositories/#mirror=aarnet_pty_ltd&distro=Ubuntu&distro_release=trusty&version=5.5)
 
-6. Setup Swapfile
-
+6. Setup Swapfile: https://www.digitalocean.com/community/tutorials/how-to-add-swap-on-ubuntu-14-04#the-faster-way
+-6.1 From the Root:  sudo fallocate -l 4G /swapfile & Verify:  ls -lh /swapfile
+-6.2 sudo chmod 600 /swapfile
+-6.3 sudo mkswap /swapfile
+-6.4 sudo swapon /swapfile
+-6.5 sudo swapon -s
+-6.6 free -m
+-6.7 sudo nano /etc/fstab
+-6.7.1 add "/swapfile   none    swap    sw    0   0" to the bottom of the file and save
+-6.8 sudo sysctl vm.swappiness=10
+-6.9 sudo nano /etc/sysctl.conf
+-6.10 add "vm.swappiness=10" to bottom of file and save
+-6.11 sudo sysctl vm.vfs_cache_pressure=50
+-6.12 sudo nano /etc/sysctl.conf
+-6.13 add "vm.vfs_cache_pressure = 50" to bottom of file and save
 
 
 
