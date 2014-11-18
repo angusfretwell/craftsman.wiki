@@ -9,7 +9,8 @@
   1. Add account detail to bitium
   2. Assign co-workers to bitium application
 
-3.Create Droplet - https://www.digitalocean.com/community/tutorials/how-to-use-the-dokku-one-click-install-image-to-deploy-your-app
+3. **Create Droplet**  
+_https://www.digitalocean.com/community/tutorials/how-to-use-the-dokku-one-click-install-image-to-deploy-your-app_
 -3.1 Add Droplet Name
 -3.2 Select Region
 -3.3 Enable Backups (only)
