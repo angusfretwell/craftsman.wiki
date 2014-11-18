@@ -1,6 +1,6 @@
 # Instructions for provision remote Dokku servers
 
-1. **Create new SSH Key **
+**Create new SSH Key **
 1.1 cd ~/.ssh
 1.2 Generate new key (ssh-keygen: client_environemnt,  no passphrase)
 1.3 ssh-add new key
