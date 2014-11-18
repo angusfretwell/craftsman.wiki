@@ -1,13 +1,13 @@
 # Instructions for provision remote Dokku servers
 
-1. **Create new SSH Key **
-1.1 cd ~/.ssh
-1.2 Generate new key (ssh-keygen: client_environemnt,  no passphrase)
-1.3 ssh-add new key
+1. **Create new SSH Key**
+  1. cd ~/.ssh
+  2. Generate new key (ssh-keygen: client_environemnt,  no passphrase)
+  3. ssh-add new key
 
-2.Create account
--2.1 Add account detail to bitium
--2.3 Assign co-workers to bitium application
+2. **Create Account**
+  1. Add account detail to bitium
+  2. Assign co-workers to bitium application
 
 3.Create Droplet - https://www.digitalocean.com/community/tutorials/how-to-use-the-dokku-one-click-install-image-to-deploy-your-app
 -3.1 Add Droplet Name
