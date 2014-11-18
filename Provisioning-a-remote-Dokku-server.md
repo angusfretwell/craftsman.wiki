@@ -53,8 +53,8 @@ Instructions for provision remote Dokku servers will live here.
 -7.2 git pull
 -7.3 make build
 
-7. Deploy
-7.1 gulp build --env production
-7.2 git commit 
-7.3 gulp deploy-init
-7.4 gulp db-push
+8. Deploy
+-8.1 gulp build --env production
+-8.2 git commit 
+-8.3 gulp deploy-init
+-8.4 gulp db-push
