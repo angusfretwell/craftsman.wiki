@@ -1,8 +1,13 @@
 Instructions for provision remote Dokku servers will live here.
 
-1.Generate new SSH Key (ssh-keygen: client_environemnt,  no passphrase)
+1.Create new SSH Key 
+-1.1 cd ~/.ssh
+-1.2 Generate new key (ssh-keygen: client_environemnt,  no passphrase)
+-1.3 ssh-add new key
 
 2.Create account
+-2.1 Add account detail to bitium
+-2.3 Assign co-workers to bitium application
 
 3.Create Droplet - https://www.digitalocean.com/community/tutorials/how-to-use-the-dokku-one-click-install-image-to-deploy-your-app
 -3.1 Add Droplet Name
@@ -20,7 +25,13 @@ Instructions for provision remote Dokku servers will live here.
 -4.3 enable 'Use virtualhost naming for apps' <--- Important
 -4.4 Finish Setup
 
-5. 
--5.1 
+5. Configure Dokku
+-5.1 ssh into new server (ssh root@ip.ad.re.ss)
+-5.2 add server to know hosts (yes)
+-5.3 install mariadb plugin (https://github.com/Kloadut/dokku-md-plugin)
+-5.4 install domains plugin (https://github.com/wmluke/dokku-domains-plugin)
+-5.5 install mariadb (https://downloads.mariadb.org/mariadb/repositories/)
+
+
 
 
