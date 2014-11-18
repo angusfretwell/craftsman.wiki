@@ -1,9 +1,9 @@
-Instructions for provision remote Dokku servers will live here.
+# Instructions for provision remote Dokku servers
 
-1.Create new SSH Key 
--1.1 cd ~/.ssh
--1.2 Generate new key (ssh-keygen: client_environemnt,  no passphrase)
--1.3 ssh-add new key
+1. 1.Create new SSH Key 
+1.1 cd ~/.ssh
+1.2 Generate new key (ssh-keygen: client_environemnt,  no passphrase)
+1.3 ssh-add new key
 
 2.Create account
 -2.1 Add account detail to bitium
