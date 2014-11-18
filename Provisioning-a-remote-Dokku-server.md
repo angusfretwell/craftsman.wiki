@@ -30,7 +30,9 @@ Instructions for provision remote Dokku servers will live here.
 -5.2 add server to know hosts (yes)
 -5.3 install mariadb plugin (https://github.com/Kloadut/dokku-md-plugin)
 -5.4 install domains plugin (https://github.com/wmluke/dokku-domains-plugin)
--5.5 install mariadb (https://downloads.mariadb.org/mariadb/repositories/)
+-5.5 install mariadb (Ubuntu, 14.04 trusty, 5.5)(https://downloads.mariadb.org/mariadb/repositories/#mirror=aarnet_pty_ltd&distro=Ubuntu&distro_release=trusty&version=5.5)
+
+6. Setup Swapfile
 
 
 
