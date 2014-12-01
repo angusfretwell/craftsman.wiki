@@ -41,23 +41,23 @@ _https://www.digitalocean.com/community/tutorials/how-to-use-the-dokku-one-click
  5. sudo swapon -s
  6. free -m
  7. sudo nano /etc/fstab
- 7.1 add "/swapfile   none    swap    sw    0   0" to the bottom of the file and save
- 8. sudo sysctl vm.swappiness=10
- 9. sudo nano /etc/sysctl.conf
- 10. add "vm.swappiness=10" to bottom of file and save
- 11. sudo sysctl vm.vfs_cache_pressure=50
- 12. sudo nano /etc/sysctl.conf
- 13. add "vm.vfs_cache_pressure = 50" to bottom of file and save
+ 8. add "/swapfile   none    swap    sw    0   0" to the bottom of the file and save
+ 9. sudo sysctl vm.swappiness=10
+ 10. sudo nano /etc/sysctl.conf
+ 11. add "vm.swappiness=10" to bottom of file and save
+ 12. sudo sysctl vm.vfs_cache_pressure=50
+ 13. sudo nano /etc/sysctl.conf
+ 14. add "vm.vfs_cache_pressure = 50" to bottom of file and save
 
 7. Setup buildsetep
--7.1 cd home/buildstep
--7.2 git pull
--7.3 make build
+ 1. cd home/buildstep
+ 2. git pull
+ 3. make build
 
 8. Deploy
--8.1 gulp build --env production
--8.2 git commit 
--8.3 gulp deploy-init
--8.4 ssh into new server (ssh root@ip.ad.re.ss)
--8.5 dokku mariadb:create {slug}
--8.4 gulp db-push
+ 1. gulp build --env production
+ 2. git commit 
+ 3. gulp deploy-init
+ 4. ssh into new server (ssh root@ip.ad.re.ss)
+ 5. dokku mariadb:create {slug}
+ 4. gulp db-push
