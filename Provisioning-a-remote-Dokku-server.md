@@ -1,63 +1,73 @@
-# Instructions for provision remote Dokku servers
+## 1. Create new SSH Key
 
-1. **Create new SSH Key**
-  1. cd ~/.ssh
-  2. Generate new key (ssh-keygen: client_environemnt,  no passphrase)
-  3. ssh-add new key
+```
+cd ~/.ssh
+ssh-keygen KEY_NAME
+ssh-add KEY_NAME
+```
 
-2. **Create Account**
-  1. Add account detail to bitium
-  2. Assign co-workers to bitium application
+## 2. Create DigitalOcean account
+  1. Add account detail to Bitium
+  2. Assign co-workers to Bitium application
 
-3. **Create Droplet**  
-_https://www.digitalocean.com/community/tutorials/how-to-use-the-dokku-one-click-install-image-to-deploy-your-app_          
-  1. Add Droplet Name
-  2. Select Region
-  3. Enable Backups (only)
-  4. Application - Dokku on 14.04
-  5. Add SSH Key (.pub file content)
+## 3. [Create Droplet](https://www.digitalocean.com/community/tutorials/how-to-use-the-dokku-one-click-install-image-to-deploy-your-app)
+  1. Add Droplet name
+  2. Select region
+  3. Enable backups
+  4. Select the Dokku on Ubuntu 14.04 application
+  5. Add SSH Key (`pbcopy < ~/.ssh/KEY_NAME.pub`)
   6. Create Droplet
-  7. Wait 55 seconds
-  8. Go to droplet IP  
+  8. Visit the Droplet's IP in a web browser to finish setup 
 
-4. Setup Droplet
- 1. Go to droplet IP
- 2. Set hostname to match the domain url (example.com.au)
- 3. enable 'Use virtualhost naming for apps' <--- Important
- 4. Finish Setup
+## 4. Setup Droplet
+ 1. Set hostname to match the domain (example.com.au)
+ 2. **Enable 'Use virtualhost naming for apps'**
 
-5. Configure Dokku
- 1. ssh into new server (ssh root@ip.ad.re.ss)
- 2. add server to know hosts (yes)
- 3. install mariadb plugin (https://github.com/Kloadut/dokku-md-plugin)
- 4. install domains plugin (https://github.com/wmluke/dokku-domains-plugin)
- 5. install mariadb (Ubuntu, 14.04 trusty, 5.5)(https://downloads.mariadb.org/mariadb/repositories/#mirror=aarnet_pty_ltd&distro=Ubuntu&distro_release=trusty&version=5.5)
+## 5. Configure Dokku
+ 1. SSH into new Droplet (`ssh root@IP_ADDRESS`)
+ 2. Add server to know hosts (`yes`)
+ 3. Install [MariaDB plugin](https://github.com/Kloadut/dokku-md-plugin)
+ 4. Install [Domains plugin](https://github.com/wmluke/dokku-domains-plugin)
+ 5. Install [MariaDB](https://downloads.mariadb.org/mariadb/repositories/#mirror=aarnet_pty_ltd&distro=Ubuntu&distro_release=trusty&version=5.5) (Ubuntu 14.04 Trusty, MariaDB  5.5)
 
-6. Setup Swapfile: https://www.digitalocean.com/community/tutorials/how-to-add-swap-on-ubuntu-14-04#the-faster-way
- 1. From the Root:  sudo fallocate -l 4G /swapfile & Verify:  ls -lh /swapfile
- 2. sudo chmod 600 /swapfile
- 3. sudo mkswap /swapfile
- 4. sudo swapon /swapfile
- 5. sudo swapon -s
- 6. free -m
- 7. sudo nano /etc/fstab
- 8. add "/swapfile   none    swap    sw    0   0" to the bottom of the file and save
- 9. sudo sysctl vm.swappiness=10
- 10. sudo nano /etc/sysctl.conf
- 11. add "vm.swappiness=10" to bottom of file and save
- 12. sudo sysctl vm.vfs_cache_pressure=50
- 13. sudo nano /etc/sysctl.conf
- 14. add "vm.vfs_cache_pressure = 50" to bottom of file and save
+## 6. [Setup Swapfile](https://www.digitalocean.com/community/tutorials/how-to-add-swap-on-ubuntu-14-04#the-faster-way)
 
-7. Setup buildsetep
- 1. cd home/buildstep
- 2. git pull
- 3. make build
+```
+sudo fallocate -l 4G /swapfile & Verify:  ls -lh /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+sudo swapon -s
+sudo echo '/swapfile   none    swap    sw    0   0' >> /etc/fstab
+sudo sysctl vm.swappiness=10
+sudo echo 'vm.swappiness=10' >> /etc/sysctl.conf
+sudo sysctl vm.vfs_cache_pressure=50
+sudo echo 'vm.vfs_cache_pressure = 50' >> /etc/sysctl.conf
+```
 
-8. Deploy
- 1. gulp build --env production
- 2. git commit 
- 3. gulp deploy-init
- 4. ssh into new server (ssh root@ip.ad.re.ss)
- 5. dokku mariadb:create {slug}
- 4. gulp db-push
+## 7. Install latest Buildstep
+
+```
+git clone https://github.com/progrium/buildstep.git
+cd buildstep
+make build
+```
+
+## 8. Install latest stable Docker
+
+```
+apt-get update
+apt-get upgrade docker.io
+service docker start
+```
+
+## 9. Deploy
+
+```
+gulp build --env production
+git add --all
+git commit -m "Initial"
+gulp deploy-init
+gulp db-push
+gulp deploy
+```
