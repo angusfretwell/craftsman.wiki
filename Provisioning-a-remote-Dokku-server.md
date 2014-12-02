@@ -35,7 +35,7 @@ ssh-add KEY_NAME
 ## 6. [Setup Swapfile](https://www.digitalocean.com/community/tutorials/how-to-add-swap-on-ubuntu-14-04#the-faster-way)
 
 ```
-sudo fallocate -l 4G /swapfile & Verify:  ls -lh /swapfile
+sudo fallocate -l 4G /swapfile
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
