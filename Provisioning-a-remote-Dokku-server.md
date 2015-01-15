@@ -56,15 +56,7 @@ cd buildstep
 make build
 ```
 
-## 8. Install latest stable Docker
-
-```
-apt-get update
-apt-get upgrade docker.io
-service docker start
-```
-
-## 9. Deploy
+## 8. Deploy
 
 ```
 gulp build --env production
