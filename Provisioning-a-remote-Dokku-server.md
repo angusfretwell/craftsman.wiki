@@ -47,16 +47,7 @@ sudo sysctl vm.vfs_cache_pressure=50
 sudo echo 'vm.vfs_cache_pressure = 50' >> /etc/sysctl.conf
 ```
 
-## 7. Install latest Buildstep
-
-```
-cd /home
-git clone https://github.com/progrium/buildstep.git
-cd buildstep
-make build
-```
-
-## 8. Deploy
+## 7. Deploy
 
 ```
 gulp build --env production
