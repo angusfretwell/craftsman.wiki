@@ -29,8 +29,7 @@ ssh-add KEY_NAME
 1. SSH into new Droplet (`ssh root@IP_ADDRESS`)
 2. Add server to know hosts (`yes`)
 3. Install [MariaDB plugin](https://github.com/Kloadut/dokku-md-plugin)
-4. Install [Domains plugin](https://github.com/wmluke/dokku-domains-plugin)
-5. Install [MariaDB](https://downloads.mariadb.org/mariadb/repositories/#mirror=aarnet_pty_ltd&distro=Ubuntu&distro_release=trusty&version=5.5) (Ubuntu 14.04 Trusty, MariaDB  5.5)
+4. Install [MariaDB](https://downloads.mariadb.org/mariadb/repositories/#mirror=aarnet_pty_ltd&distro=Ubuntu&distro_release=trusty&version=5.5) (Ubuntu 14.04 Trusty, MariaDB  5.5)
 
 ## 6. [Setup Swapfile](https://www.digitalocean.com/community/tutorials/how-to-add-swap-on-ubuntu-14-04#the-faster-way)
 
