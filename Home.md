@@ -1,1 +1,1 @@
-Welcome to the generator-francis-craft wiki!
+Welcome to the generator-craftsman wiki!
