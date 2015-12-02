@@ -9,8 +9,6 @@ ssh-add KEY_NAME
 
 ## 2. Create DigitalOcean account
 1. [Sign up](https://cloud.digitalocean.com/registrations/new)
-2. Add account detail to Bitium
-3. Assign co-workers to Bitium application
 
 ## 3. [Create Droplet](https://www.digitalocean.com/community/tutorials/how-to-use-the-dokku-one-click-install-image-to-deploy-your-app)
 1. Add Droplet name
