@@ -1,1 +1,1 @@
-Welcome to the generator-craftsman wiki!
+Welcome to the craftsman wiki!
